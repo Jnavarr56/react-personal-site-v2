@@ -130,7 +130,10 @@ dialog::backdrop { background: #101410bd; }
 .role-highlights { display: grid; gap: 10px; list-style: disc; padding-left: 18px; }
 .role-highlights li::marker { color: var(--accent-dark); }
 .skills { border-top: 1px solid var(--line); }
-.skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 28px; }
+.skills-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: clamp(24px, 4vw, 56px); margin-top: 28px; }
+.skills-presentation img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.skills-presentation figcaption { margin-top: 10px; max-width: 48ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 .skills-group { border-top: 1px solid #b6bcb0; padding-top: 16px; }
 .skills-group h3, .interest-heading { font-size: 20px; font-weight: 600; letter-spacing: -.04em; }
 .skills-group .tags { margin-top: 12px; }
@@ -189,7 +192,8 @@ footer a { display: inline-flex; align-items: center; gap: 10px; }
   .main-nav .mobile-contact { display: flex; gap: 8px; align-items: center; }
 }
 @media (max-width: 840px) {
-  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-layout { grid-template-columns: 1fr; }
+  .skills-presentation { max-width: 540px; }
 }
 @media (max-width: 700px) {
   .wrap { width: calc(100% - 40px); }

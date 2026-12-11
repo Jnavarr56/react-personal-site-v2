@@ -31,11 +31,25 @@ export default function Skills({ lang }) {
       <h2 className="section-heading" id="skills-heading">
         {lang === 'en' ? 'Technical skills' : 'Tecnologías'}<span className="period" aria-hidden="true">.</span>
       </h2>
-      <div className="skills-grid">
-        {groups.map(group => <div className="skills-group" key={group.en}>
-          <h3>{group[lang]}</h3>
-          <ul className="tags">{group.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
-        </div>)}
+      <div className="skills-layout">
+        <figure className="skills-presentation">
+          <img
+            src="/photos/terraform-presentation.webp"
+            alt={lang === 'en'
+              ? 'Jorge points to a slide showing Datadog monitor settings in Terraform.'
+              : 'Jorge señala una diapositiva con la configuración de monitores de Datadog en Terraform.'}
+            width="1280" height="800" loading="lazy" decoding="async"
+          />
+          <figcaption>{lang === 'en'
+            ? 'Here I’m explaining how to set alert thresholds for Datadog monitors with Terraform.'
+            : 'Aquí explico cómo definir con Terraform los umbrales de alerta de los monitores de Datadog.'}</figcaption>
+        </figure>
+        <div className="skills-grid">
+          {groups.map(group => <div className="skills-group" key={group.en}>
+            <h3>{group[lang]}</h3>
+            <ul className="tags">{group.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+          </div>)}
+        </div>
       </div>
     </div>
   </section>

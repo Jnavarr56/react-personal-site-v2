@@ -50,4 +50,20 @@ describe('portfolio navigation', () => {
     expect(download.getAttribute('href')).toBe('/resume/jorge-navarro.pdf')
     expect(reader.getByRole('link', { name: 'Abrir el PDF en otra pestaña' }).href).toBe(download.href)
   })
+
+  it.each([
+    ['en', 'Conferences I’ve attended', 'Technical skills'],
+    ['es', 'Conferencias a las que he asistido', 'Tecnologías'],
+  ])('keeps the engineering presentation separate from conference attendance in %s', (lang, conferenceTitle, skillsTitle) => {
+    window.history.replaceState(null, '', `/conferences?lang=${lang}`)
+    render(<App />)
+    const gallery = within(screen.getByRole('region', { name: conferenceTitle }))
+    const skills = within(screen.getByRole('region', { name: skillsTitle }))
+    const presentation = screen.getByRole('img', { name: /Datadog.*Terraform/ })
+    expect(skills.getByRole('img', { name: presentation.alt })).toBe(presentation)
+    expect(gallery.getAllByRole('img').map(photo => photo.getAttribute('src'))).toEqual([
+      '/photos/microsoft-build-2025.webp',
+      '/photos/microsoft-build-2026.webp',
+    ])
+  })
 })
