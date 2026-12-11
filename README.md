@@ -25,4 +25,6 @@ Netlify publishes `dist/`. The redirect in `public/_redirects` lets visitors ope
 
 ## Editing the portfolio
 
-Update the English and Spanish projects, employment history, education, and certifications in `src/profile.js`. The introduction and navigation labels live in `src/copy.js`.
+Update the English and Spanish projects, employment history, education, and certifications in `src/profile.js`. Skills are grouped in `src/Skills.jsx`. The introduction, hiking interests, and navigation labels live in `src/copy.js`.
+
+Replace `public/resume/jorge-navarro.pdf` to update both the in-page reader and the download. Conference photos are served from `public/photos/`, with captions and alt text in `src/ConferenceGallery.jsx`.

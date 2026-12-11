@@ -38,4 +38,16 @@ describe('portfolio navigation', () => {
     expect(document.documentElement.lang).toBe('es')
     expect(within(document.getElementById('about-me')).getByRole('heading', { name: 'Sobre mí' })).toBeTruthy()
   })
+
+  it('opens the résumé from experience with the original PDF available before the viewer loads', () => {
+    window.history.replaceState(null, '', '/experience?lang=es')
+    render(<App />)
+    fireEvent.click(screen.getByRole('link', { name: 'Leer mi currículum' }))
+    expect(window.location.pathname + window.location.search).toBe('/resume?lang=es')
+    const reader = within(screen.getByRole('region', { name: 'Currículum' }))
+    const download = reader.getByRole('link', { name: 'Descargar PDF' })
+    expect(download.hasAttribute('download')).toBe(true)
+    expect(download.getAttribute('href')).toBe('/resume/jorge-navarro.pdf')
+    expect(reader.getByRole('link', { name: 'Abrir el PDF en otra pestaña' }).href).toBe(download.href)
+  })
 })

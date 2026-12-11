@@ -3,13 +3,17 @@ import { PlatformDrawing, ProjectDrawing } from './Drawings.jsx'
 import { Icon, Toolkit } from './Icons.jsx'
 import { copy } from './copy.js'
 import { profiles } from './profile.js'
+import Skills from './Skills.jsx'
+import ConferenceGallery from './ConferenceGallery.jsx'
+import Resume from './Resume.jsx'
 
-const sections = ['home', 'projects', 'experience', 'about-me', 'contact']
+const sections = ['home', 'projects', 'experience', 'skills', 'about-me', 'conferences', 'resume', 'contact']
 const github = 'https://github.com/Jnavarr56'
 const email = 'jnavarr56@gmail.com'
 const socialLinks = [
   ['GitHub', github],
   ['LinkedIn', 'https://www.linkedin.com/in/jnavarr5/'],
+  ['Instagram · @hooray4jorge', 'https://www.instagram.com/hooray4jorge/'],
   ['CodePen', 'https://codepen.io/jnavarr56'],
   ['AngelList', 'https://angel.co/u/jorge-navarro'],
 ]
@@ -73,7 +77,9 @@ function Career({ roles }) {
       <span className="role-toggle"><Icon name="plus" size={18} /></span>
     </summary>
     <div className="role-body">
-      {role.highlights.map(highlight => <p key={highlight}>{highlight}</p>)}
+      <ul className="role-highlights">
+        {role.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
+      </ul>
       <ul className="tags">{role.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
     </div>
   </details>)}</div>
@@ -195,17 +201,40 @@ export default function App() {
         </div>
       </section>
       <section className="experience light-section" id="experience" aria-labelledby="career-heading" tabIndex="-1">
-        <div className="wrap split-section"><Heading id="career-heading">{labels.career}</Heading><Career roles={profile.roles} /></div>
+        <div className="wrap split-section">
+          <div>
+            <Heading id="career-heading">{labels.career}</Heading>
+            <a className="text-link resume-jump" {...linkProps('resume')}>{labels.readResume}<Icon name="down" size={15} /></a>
+          </div>
+          <Career roles={profile.roles} />
+        </div>
       </section>
+      <Skills lang={lang} />
       <section className="about light-section" id="about-me" aria-labelledby="about-heading" tabIndex="-1">
         <div className="wrap about-grid">
-          <div><Heading id="about-heading">{labels.about}</Heading>{profile.about.map(paragraph => <p className="about-copy" key={paragraph}>{paragraph}</p>)}</div>
+          <div>
+            <Heading id="about-heading">{labels.about}</Heading>
+            {profile.about.map(paragraph => <p className="about-copy" key={paragraph}>{paragraph}</p>)}
+            <h3 className="interest-heading">{labels.outdoors}</h3>
+            <p className="about-copy">{labels.mountains}</p>
+            <p className="about-copy">{labels.hikingGoals}</p>
+            <ExternalLink className="text-link trails-link" href="https://northeastultra8.com/">{labels.hikes}</ExternalLink>
+          </div>
           <div className="credentials"><h3>{labels.credentials}</h3><ul>{profile.credentials.map(item => <li key={item.title}><div><strong>{item.title}</strong><span>{item.issuer}</span></div><span className="mono">{item.date}</span></li>)}</ul></div>
         </div>
       </section>
+      <ConferenceGallery lang={lang} />
+      <Resume lang={lang} />
       <section className="contact" id="contact" aria-labelledby="contact-heading" tabIndex="-1">
         <div className="wrap contact-grid">
-          <div><Heading id="contact-heading">{labels.reach}</Heading><p>{labels.contactLine}</p><a className="email" href={`mailto:${email}`}>{email}<Icon name="upRight" size={21} /></a></div>
+          <div>
+            <Heading id="contact-heading">{labels.reach}</Heading>
+            <p>{labels.contactLine}</p>
+            <address className="contact-direct">
+              <a className="email" href={`mailto:${email}`}>{email}<Icon name="upRight" size={21} /></a>
+              <a className="phone" href="tel:+19176830901">+1 (917) 683-0901</a>
+            </address>
+          </div>
           <div className="contact-links"><h3 className="mono">{labels.profiles}</h3>{socialLinks.map(([label, href]) => <ExternalLink key={href} href={href}>{label}</ExternalLink>)}</div>
         </div>
       </section>

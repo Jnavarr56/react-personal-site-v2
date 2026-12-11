@@ -1,0 +1,25 @@
+.resume { border-top: 1px solid var(--line); }
+.resume-grid { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); align-items: start; gap: 7%; }
+.resume-format { color: var(--muted); margin-top: 16px; font-size: 13px; }
+.resume-links { display: flex; align-items: flex-start; flex-direction: column; gap: 18px; margin-top: 26px; }
+.resume-download { background: var(--ink); color: var(--white); }
+.resume-download:hover { background: #38403b; }
+.resume-reader { width: 100%; max-width: 680px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: white; }
+.resume-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 10px; border-bottom: 1px solid var(--line); background: #eeefe8; }
+.resume-pager { display: flex; align-items: center; gap: 7px; font-size: 11px; }
+.resume-toolbar button { min-height: 40px; padding: 7px; border: none; border-radius: 3px; background: transparent; color: var(--ink); }
+.resume-toolbar button:not(:disabled):hover { background: #dce0d5; }
+.resume-toolbar button:disabled { color: #7b8079; cursor: default; }
+.resume-pager button { display: grid; place-items: center; width: 40px; }
+.resume-back { display: flex; transform: rotate(180deg); }
+.resume-toggle { font-size: 12px; font-weight: 600; }
+.resume-sheet { position: relative; width: 100%; aspect-ratio: 612 / 792; overflow: auto; background: #fff; color: var(--ink); }
+.resume-sheet canvas { display: block; width: 100%; height: auto; }
+.resume-sheet canvas[hidden] { display: none; }
+.resume-text { padding: clamp(16px, 4vw, 36px); white-space: pre-line; overflow-wrap: anywhere; font-size: 16px; line-height: 1.6; }
+.resume-sr-text { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.resume-status { position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; color: var(--muted); font-size: 14px; text-align: center; }
+@media (max-width: 700px) {
+  .resume-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .resume-links { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 16px; }
+}
