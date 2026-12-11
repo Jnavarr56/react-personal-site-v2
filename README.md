@@ -1,7 +1,28 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Jorge Navarro’s portfolio
 
-## Summary
+My bilingual software engineering and DevOps portfolio at [jorgenavarro.me](https://jorgenavarro.me), built with React and Vite.
 
-This React app serves as my personal site and utilizes a number of animation libraries as well as an interesting mechanism for seamless display of the copy text in an alternate language according to the a setting read from a query parameter.
+## Local development
 
-You can find it deployed here: jorgenavarro.me
+Use Node.js **26.14.0**. If you use nvm, run `nvm install 26.14.0` and `nvm use 26.14.0`.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. `npm start` also starts the development server.
+
+## Tests and production build
+
+```sh
+npm test
+npm run build
+npm run preview
+```
+
+Netlify publishes `dist/`. The redirect in `public/_redirects` lets visitors open or refresh a section directly, including the original `/home`, `/projects`, `/about-me`, and `/contact` URLs. Append `?lang=es` for Spanish.
+
+## Editing the portfolio
+
+Update the English and Spanish projects, employment history, education, and certifications in `src/profile.js`. The introduction and navigation labels live in `src/copy.js`.

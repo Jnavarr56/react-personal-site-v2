@@ -1,0 +1,41 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import App from './App.jsx'
+
+describe('portfolio navigation', () => {
+  beforeEach(() => {
+    vi.stubGlobal('scrollTo', vi.fn())
+    Element.prototype.scrollIntoView = vi.fn()
+  })
+  afterEach(() => {
+    cleanup()
+    vi.unstubAllGlobals()
+    delete Element.prototype.scrollIntoView
+  })
+
+  it('opens a legacy Spanish project URL and switches languages in place', () => {
+    window.history.replaceState(null, '', '/projects?lang=es')
+    render(<App />)
+    expect(document.documentElement.lang).toBe('es')
+    expect(screen.getByRole('heading', { name: 'Proyectos destacados' })).toBeTruthy()
+    expect(document.querySelector('#projects').scrollIntoView).toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('link', { name: 'English' }))
+    expect(window.location.pathname + window.location.search).toBe('/projects?lang=en')
+    expect(screen.getByRole('heading', { name: 'Selected work' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Project details.*Terraform/ })).toBeTruthy()
+  })
+
+  it('navigates from the hero and restores a section on browser history navigation', () => {
+    window.history.replaceState(null, '', '/')
+    render(<App />)
+    fireEvent.click(screen.getByRole('link', { name: 'Explore my work' }))
+    expect(window.location.pathname).toBe('/projects')
+    expect(document.activeElement.id).toBe('projects')
+    act(() => {
+      window.history.replaceState(null, '', '/about-me?lang=es')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+    expect(document.documentElement.lang).toBe('es')
+    expect(within(document.getElementById('about-me')).getByRole('heading', { name: 'Sobre mí' })).toBeTruthy()
+  })
+})
