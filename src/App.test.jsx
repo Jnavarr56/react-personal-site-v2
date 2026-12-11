@@ -52,18 +52,31 @@ describe('portfolio navigation', () => {
   })
 
   it.each([
-    ['en', 'Conferences I’ve attended', 'Technical skills'],
-    ['es', 'Conferencias a las que he asistido', 'Tecnologías'],
-  ])('keeps the engineering presentation separate from conference attendance in %s', (lang, conferenceTitle, skillsTitle) => {
+    ['en', 'About me', 'Get in touch', 'Technical skills'],
+    ['es', 'Sobre mí', 'Contacto', 'Tecnologías'],
+  ])('opens legacy conference links at About and places each photo in context in %s', (lang, aboutTitle, contactTitle, skillsTitle) => {
     window.history.replaceState(null, '', `/conferences?lang=${lang}`)
     render(<App />)
-    const gallery = within(screen.getByRole('region', { name: conferenceTitle }))
+
+    const about = screen.getByRole('region', { name: aboutTitle })
+    expect(document.documentElement.lang).toBe(lang)
+    expect(document.activeElement.id).toBe('about-me')
+    expect(Element.prototype.scrollIntoView.mock.contexts.map(element => element.id)).toContain('about-me')
+    expect(document.getElementById('conferences')).toBeNull()
+    expect(within(screen.getByRole('navigation')).queryByRole('link', { name: /conferences|conferencias/i })).toBeNull()
+
+    const contact = screen.getByRole('region', { name: contactTitle })
+    for (const [section, year] of [[about, '2025'], [contact, '2026']]) {
+      const photo = within(section).getByRole('img')
+      const src = `/photos/microsoft-build-${year}.webp`
+      expect(photo.getAttribute('src')).toBe(src)
+      expect(document.querySelectorAll(`img[src="${src}"]`)).toHaveLength(1)
+      expect(photo.closest('figure').querySelector('figcaption').textContent).toMatch(new RegExp(`Microsoft Build.*${year}`, 'i'))
+    }
+
     const skills = within(screen.getByRole('region', { name: skillsTitle }))
-    const presentation = screen.getByRole('img', { name: /Datadog.*Terraform/ })
-    expect(skills.getByRole('img', { name: presentation.alt })).toBe(presentation)
-    expect(gallery.getAllByRole('img').map(photo => photo.getAttribute('src'))).toEqual([
-      '/photos/microsoft-build-2025.webp',
-      '/photos/microsoft-build-2026.webp',
-    ])
+    const presentation = skills.getByRole('img', { name: /Datadog.*Terraform/ })
+    expect(presentation.getAttribute('src')).toBe('/photos/terraform-presentation.webp')
+    expect(document.querySelectorAll('img[src="/photos/terraform-presentation.webp"]')).toHaveLength(1)
   })
 })

@@ -141,6 +141,11 @@ dialog::backdrop { background: #101410bd; }
 .about { background: #eeefe8; }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11%; align-items: start; }
 .about-copy { margin-top: 18px; font-size: 16px; }
+.conference-photo { width: 100%; max-width: 280px; margin-top: 24px; }
+.conference-photo img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.conference-photo figcaption { margin-top: 7px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.contact .conference-photo { max-width: 220px; }
+.contact .conference-photo figcaption { color: #bec5bb; }
 .interest-heading { margin-top: 28px; }
 .interest-heading + .about-copy { margin-top: 10px; }
 .trails-link { margin-top: 12px; }

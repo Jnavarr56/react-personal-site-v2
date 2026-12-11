@@ -4,10 +4,10 @@ import { Icon, Toolkit } from './Icons.jsx'
 import { copy } from './copy.js'
 import { profiles } from './profile.js'
 import Skills from './Skills.jsx'
-import ConferenceGallery from './ConferenceGallery.jsx'
+import ConferencePhoto from './ConferencePhoto.jsx'
 import Resume from './Resume.jsx'
 
-const sections = ['home', 'projects', 'experience', 'skills', 'about-me', 'conferences', 'resume', 'contact']
+const sections = ['home', 'projects', 'experience', 'skills', 'about-me', 'resume', 'contact']
 const github = 'https://github.com/Jnavarr56'
 const email = 'jnavarr56@gmail.com'
 const socialLinks = [
@@ -21,9 +21,11 @@ const socialLinks = [
 function readLocation() {
   const url = new URL(window.location.href)
   const path = url.pathname.replace(/^\/|\/$/g, '')
+  const section = path === 'conferences' ? 'about-me' : path
   return {
-    section: sections.includes(path) ? path : 'home',
+    section: sections.includes(section) ? section : 'home',
     lang: url.searchParams.get('lang') === 'es' ? 'es' : 'en',
+    focus: path === 'conferences',
   }
 }
 
@@ -215,15 +217,18 @@ export default function App() {
           <div>
             <Heading id="about-heading">{labels.about}</Heading>
             {profile.about.map(paragraph => <p className="about-copy" key={paragraph}>{paragraph}</p>)}
+            <p className="about-copy">{labels.community}</p>
             <h3 className="interest-heading">{labels.outdoors}</h3>
             <p className="about-copy">{labels.mountains}</p>
             <p className="about-copy">{labels.hikingGoals}</p>
             <ExternalLink className="text-link trails-link" href="https://northeastultra8.com/">{labels.hikes}</ExternalLink>
           </div>
-          <div className="credentials"><h3>{labels.credentials}</h3><ul>{profile.credentials.map(item => <li key={item.title}><div><strong>{item.title}</strong><span>{item.issuer}</span></div><span className="mono">{item.date}</span></li>)}</ul></div>
+          <div>
+            <div className="credentials"><h3>{labels.credentials}</h3><ul>{profile.credentials.map(item => <li key={item.title}><div><strong>{item.title}</strong><span>{item.issuer}</span></div><span className="mono">{item.date}</span></li>)}</ul></div>
+            <ConferencePhoto year={2025} lang={lang} />
+          </div>
         </div>
       </section>
-      <ConferenceGallery lang={lang} />
       <Resume lang={lang} />
       <section className="contact" id="contact" aria-labelledby="contact-heading" tabIndex="-1">
         <div className="wrap contact-grid">
@@ -234,6 +239,7 @@ export default function App() {
               <a className="email" href={`mailto:${email}`}>{email}<Icon name="upRight" size={21} /></a>
               <a className="phone" href="tel:+19176830901">+1 (917) 683-0901</a>
             </address>
+            <ConferencePhoto year={2026} lang={lang} />
           </div>
           <div className="contact-links"><h3 className="mono">{labels.profiles}</h3>{socialLinks.map(([label, href]) => <ExternalLink key={href} href={href}>{label}</ExternalLink>)}</div>
         </div>
