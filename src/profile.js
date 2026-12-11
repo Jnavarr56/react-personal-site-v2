@@ -10,10 +10,10 @@ export const profiles = {
         kind: 'cloud',
         category: 'AI infrastructure',
         title: 'A gateway for Azure AI models',
-        summary: 'I built a shared gateway at Practising Law Institute that routes model requests across Azure regions and tracks costs for each application.',
+        summary: 'At Practising Law Institute, I used Terraform to deploy an AI gateway across three environments. It routes model requests across Azure regions and tracks costs by application.',
         details: [
           'Azure API Management distributes requests across Azure Foundry deployments by priority and weight. Circuit breakers let the gateway route around a failing deployment.',
-          'I integrated Azure AI Content Safety and Redis semantic caching, then updated the C# clients to use keyless authentication and session affinity. Terraform manages the infrastructure across three environments.',
+          'I integrated Azure AI Content Safety and Redis semantic caching, then updated the C# clients to use keyless authentication and session affinity.',
         ],
         tags: ['Azure Foundry', 'API Management', 'Terraform', 'Redis'],
         links: [],
@@ -47,6 +47,16 @@ export const profiles = {
       },
     ],
     roles: [
+      {
+        company: 'Bank of America',
+        title: 'Senior / Lead Database Engineer',
+        period: 'Upcoming',
+        highlights: [
+          'I’ll lead the design of MongoDB, Redis, and graph database services that application teams can provision through a self-service API.',
+          'I’ll use infrastructure as code to standardize deployments and work with infrastructure and security teams on how these services fail over and recover across regions.',
+        ],
+        tags: ['MongoDB', 'Redis', 'Graph databases', 'Infrastructure as code'],
+      },
       {
         company: 'Practising Law Institute',
         title: 'DevOps Engineer',
@@ -109,10 +119,10 @@ export const profiles = {
         kind: 'cloud',
         category: 'Infraestructura de IA',
         title: 'Una puerta de enlace para modelos de IA en Azure',
-        summary: 'En Practising Law Institute desarrollé una puerta de enlace que distribuye las solicitudes a modelos de IA entre regiones de Azure y desglosa el coste por aplicación.',
+        summary: 'En Practising Law Institute usé Terraform para desplegar una puerta de enlace de IA en tres entornos. Distribuye las solicitudes entre regiones de Azure y desglosa el coste por aplicación.',
         details: [
           'Azure API Management distribuye las solicitudes entre los despliegues de Azure Foundry según su prioridad y peso. Si un despliegue falla, la puerta de enlace puede redirigir el tráfico.',
-          'Integré Azure AI Content Safety y una caché semántica en Redis. Adapté los clientes en C# para admitir autenticación sin claves y afinidad de sesión. Terraform gestiona la infraestructura de tres entornos.',
+          'Integré Azure AI Content Safety y una caché semántica en Redis. Adapté los clientes en C# para admitir autenticación sin claves y afinidad de sesión.',
         ],
         tags: ['Azure Foundry', 'API Management', 'Terraform', 'Redis'],
         links: [],
@@ -146,6 +156,16 @@ export const profiles = {
       },
     ],
     roles: [
+      {
+        company: 'Bank of America',
+        title: 'Ingeniero de bases de datos sénior / líder técnico',
+        period: 'Próxima incorporación',
+        highlights: [
+          'Lideraré el diseño de servicios de MongoDB, Redis y bases de datos de grafos que los equipos de desarrollo podrán aprovisionar por su cuenta mediante una API.',
+          'Usaré infraestructura como código para estandarizar los despliegues. Con los equipos de infraestructura y seguridad, diseñaré los mecanismos para que el servicio pueda pasar a otra región y recuperarse en caso de fallo.',
+        ],
+        tags: ['MongoDB', 'Redis', 'Bases de datos de grafos', 'Infraestructura como código'],
+      },
       {
         company: 'Practising Law Institute',
         title: 'Ingeniero de DevOps',
